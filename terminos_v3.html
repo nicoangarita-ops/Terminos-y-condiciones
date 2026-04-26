@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Términos y Condiciones — Void Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0e0c0a;
+  color: #e8e0d0;
+  font-family: 'Courier Prime', monospace;
+  min-height: 100vh;
+}
+
+/* TELÓN */
+#pantalla-telon {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  position: relative;
+}
+
+.telon-barra {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: #e8e0d0;
+}
+
+.telon-flecos-top {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  height: 24px;
+}
+
+.fleco {
+  flex: 1;
+  background: #e8e0d0;
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+  opacity: 0.25;
+}
+
+.telon-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.35em;
+  color: #5a5040;
+  text-transform: uppercase;
+}
+
+.telon-titulo {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  color: #e8e0d0;
+  text-align: center;
+  font-weight: 400;
+}
+
+.telon-sub {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: #5a5040;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#btn-telon {
+  margin-top: 1rem;
+  background: transparent;
+  border: 1px solid #5a5040;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #a09080;
+  padding: 0.8rem 2.5rem;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+#btn-telon:hover {
+  border-color: #e8e0d0;
+  color: #e8e0d0;
+}
+
+/* DOCUMENTO */
+#pantalla-doc {
+  display: none;
+  background: #f5f0e6;
+  color: #1a1510;
+  min-height: 100vh;
+}
+
+.proscenio {
+  background: #0e0c0a;
+  border-bottom: 2px solid #e8e0d0;
+  padding: 2rem 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.proscenio-flecos {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  margin-bottom: 1rem;
+}
+
+.proscenio-fleco {
+  flex: 1;
+  background: #e8e0d0;
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+  opacity: 0.2;
+}
+
+.proscenio-drop {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: #5a5040;
+  text-transform: uppercase;
+}
+
+.proscenio-titulo {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: #e8e0d0;
+  text-align: center;
+  font-weight: 400;
+}
+
+.proscenio-sub {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #5a5040;
+  text-transform: uppercase;
+}
+
+.doc-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+.preambulo {
+  font-size: 11px;
+  line-height: 2;
+  color: #7a7060;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #d8d0c0;
+}
+
+.preambulo strong { color: #1a1510; }
+
+.clausula {
+  padding: 2rem 0;
+  border-bottom: 1px solid #ede8da;
+  display: none;
+}
+
+.clausula.visible {
+  display: block;
+  animation: entrar 0.5s ease forwards;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.c-num {
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: #c8c0b0;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.c-titulo {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #7a7060;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.c-cuerpo {
+  font-size: 13px;
+  line-height: 2.1;
+  color: #1a1510;
+}
+
+.c-cuerpo em {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 15px;
+}
+
+.voces { margin-top: 1.2rem; display: flex; flex-direction: column; gap: 0.6rem; }
+
+.voz {
+  padding: 0.8rem 1.2rem;
+  border-left: 1.5px solid #c8c0b0;
+}
+
+.voz-b { border-left-color: #1a1510; margin-left: 2rem; }
+
+.voz-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: #c8c0b0;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.voz-b .voz-label { color: #7a7060; }
+
+.voz-texto {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+#btn-sig {
+  margin-top: 2.5rem;
+  background: #1a1510;
+  border: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #f5f0e6;
+  padding: 0.8rem 2rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  display: block;
+}
+
+#btn-sig:hover { opacity: 0.7; }
+#btn-sig:disabled { opacity: 0.2; cursor: default; }
+
+#progreso {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #c8c0b0;
+  margin-top: 0.6rem;
+}
+
+/* FINAL */
+#bloque-final { display: none; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #c8c0b0; }
+
+.firmas { display: flex; gap: 4rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.firma { display: flex; flex-direction: column; gap: 0.4rem; }
+.firma-linea { width: 180px; height: 1px; background: #1a1510; margin-bottom: 0.3rem; }
+.firma-label { font-size: 9px; letter-spacing: 0.15em; color: #7a7060; text-transform: uppercase; }
+.firma-nombre { font-family: 'IM Fell English', Georgia, serif; font-size: 13px; font-style: italic; color: #7a7060; }
+.firma-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #c8c0b0;
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #1a1510;
+  width: 180px;
+  padding: 0.2rem 0;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.firma-input::placeholder { color: #c8c0b0; font-style: italic; }
+.firma-input:focus { border-color: #1a1510; }
+.firma-input.firmado {
+  border-bottom: 1px solid #1a1510;
+  pointer-events: none;
+}
+#btn-firmar {
+  margin-top: 2rem;
+  background: #1a1510;
+  border: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #f5f0e6;
+  padding: 0.8rem 2rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+#btn-firmar:hover { opacity: 0.7; }
+#btn-firmar:disabled { opacity: 0.2; cursor: default; }
+.firma-fecha {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #c8c0b0;
+  margin-top: 0.3rem;
+  min-height: 14px;
+}
+
+.nota-final { font-size: 11px; line-height: 2.2; color: #7a7060; }
+
+/* SELLO */
+#sello-wrap { display: flex; justify-content: center; margin-top: 3rem; padding-top: 2.5rem; border-top: 1px solid #ede8da; }
+
+@keyframes rot-a { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes rot-b { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes p-pul { 0%,100%{opacity:1} 50%{opacity:0.2} }
+@keyframes s-fl  { 0%,100%{stroke-dashoffset:0} 50%{stroke-dashoffset:14} }
+
+.s-ra { transform-origin: 80px 80px; animation: rot-a 28s linear infinite; }
+.s-rb { transform-origin: 80px 80px; animation: rot-b 20s linear infinite; }
+.s-pp { animation: p-pul 2.8s ease-in-out infinite; }
+.s-freq { stroke-dasharray:3 6; animation: s-fl 3.4s ease-in-out infinite; }
+
+/* TELÓN FINAL */
+#telon-final {
+  display: none;
+  background: #0e0c0a;
+  border-top: 2px solid #e8e0d0;
+  padding: 3rem 2rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.tf-flecos { display: flex; width: 100%; height: 18px; margin-bottom: 1rem; }
+.tf-fleco { flex: 1; background: #e8e0d0; clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%); opacity: 0.15; }
+
+.fin-texto {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #e8e0d0;
+  text-align: center;
+}
+
+.void-credit {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: #3a3028;
+  text-transform: uppercase;
+}
+
+.firma-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #c8c0b0;
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  color: #1a1510;
+  width: 200px;
+  padding: 0.3rem 0;
+  outline: none;
+  transition: border-color 0.3s;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.firma-input::placeholder { color: #c8c0b0; font-style: italic; }
+.firma-input:focus { border-color: #1a1510; }
+.firma-fecha { font-size: 9px; letter-spacing: 0.1em; color: #c8c0b0; min-height: 14px; margin-top: 0.2rem; }
+#btn-firmar {
+  margin-top: 2rem;
+  background: #1a1510;
+  border: none;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #f5f0e6;
+  padding: 0.8rem 2rem;
+  cursor: pointer;
+  transition: opacity 0.3s;
+  display: block;
+}
+#btn-firmar:hover { opacity: 0.7; }
+#btn-firmar:disabled { opacity: 0.2; cursor: default; }
+</style>
+</head>
+<body>
+
+<!-- TELÓN -->
+<div id="pantalla-telon">
+  <div class="telon-barra"></div>
+  <div class="telon-flecos-top">
+    <div class="fleco"></div><div class="fleco"></div><div class="fleco"></div>
+    <div class="fleco"></div><div class="fleco"></div><div class="fleco"></div>
+    <div class="fleco"></div><div class="fleco"></div><div class="fleco"></div>
+    <div class="fleco"></div><div class="fleco"></div><div class="fleco"></div>
+  </div>
+  <div class="telon-eyebrow">Void Studios · Drop 002</div>
+  <div class="telon-titulo">Términos y Condiciones</div>
+  <div class="telon-sub">acuerdo de terminación sentimental · v1.0</div>
+  <button id="btn-telon">↑ levantar telón ↑</button>
+</div>
+
+<!-- DOCUMENTO -->
+<div id="pantalla-doc">
+
+  <div class="proscenio">
+    <div class="proscenio-flecos">
+      <div class="proscenio-fleco"></div><div class="proscenio-fleco"></div>
+      <div class="proscenio-fleco"></div><div class="proscenio-fleco"></div>
+      <div class="proscenio-fleco"></div><div class="proscenio-fleco"></div>
+      <div class="proscenio-fleco"></div><div class="proscenio-fleco"></div>
+      <div class="proscenio-fleco"></div><div class="proscenio-fleco"></div>
+      <div class="proscenio-fleco"></div><div class="proscenio-fleco"></div>
+    </div>
+    <div class="proscenio-drop">Void Studios · Drop 002</div>
+    <div class="proscenio-titulo">Términos y Condiciones</div>
+    <div class="proscenio-sub">acuerdo de terminación de relación sentimental · v1.0</div>
+  </div>
+
+  <div class="doc-body">
+    <div class="preambulo">
+      El presente documento constituye un acuerdo legalmente no vinculante entre <strong>LA PARTE A</strong> y <strong>LA PARTE B</strong>, con el propósito de formalizar la disolución definitiva del vínculo afectivo establecido entre ambas con fecha de inicio no determinada con exactitud, pero recordada de manera diferente por cada una de las Partes.<br><br>
+      AL HACER CLIC EN "CONTINUAR", LA PARTE LECTORA ACEPTA PROCEDER CON LA LECTURA DE ESTE ACUERDO EN SU TOTALIDAD.
+    </div>
+
+    <div id="clausulas-wrap"></div>
+
+    <div id="controles">
+      <button id="btn-sig">continuar →</button>
+      <div id="progreso"></div>
+    </div>
+
+    <div id="bloque-final">
+      <div class="firmas">
+        <div class="firma">
+          <input class="firma-input" id="nombre-a" type="text" placeholder="tu nombre" maxlength="40" autocomplete="off"/>
+          <div class="firma-label">La Parte A — quien amó primero</div>
+          <div class="firma-fecha" id="fecha-a"></div>
+        </div>
+        <div class="firma">
+          <input class="firma-input" id="nombre-b" type="text" placeholder="su nombre" maxlength="40" autocomplete="off"/>
+          <div class="firma-label">La Parte B — quien terminó primero</div>
+          <div class="firma-fecha" id="fecha-b"></div>
+        </div>
+      </div>
+      <button id="btn-firmar">firmar el acuerdo</button>
+      <div class="nota-final" id="nota-final" style="display:none;margin-top:2rem">
+        Este documento fue firmado.<br>
+        No cambia nada. No tiene validez legal.<br>
+        Pero algo se siente diferente al verlo escrito.
+      </div>
+
+      <div id="sello-wrap">
+        <svg width="180" height="180" viewBox="0 0 160 160" role="img">
+          <title>Sello Void Studios</title>
+          <defs>
+            <path id="ct" d="M80,80 m-54,0 a54,54 0 1,1 108,0 a54,54 0 1,1 -108,0"/>
+          </defs>
+          <circle cx="80" cy="80" r="65" fill="none" stroke="#1a1510" stroke-width="1" opacity="0.6"/>
+          <circle cx="80" cy="80" r="60" fill="none" stroke="#1a1510" stroke-width="0.4" opacity="0.25"/>
+          <g stroke="#1a1510" stroke-width="0.8" opacity="0.35">
+            <line x1="80" y1="15" x2="80" y2="22"/><line x1="80" y1="138" x2="80" y2="145"/>
+            <line x1="15" y1="80" x2="22" y2="80"/><line x1="138" y1="80" x2="145" y2="80"/>
+            <line x1="33" y1="33" x2="39" y2="39"/><line x1="121" y1="33" x2="127" y2="39"/>
+            <line x1="33" y1="121" x2="39" y2="127"/><line x1="121" y1="121" x2="127" y2="127"/>
+          </g>
+          <text font-family="'Courier Prime',monospace" font-size="8.5" fill="#1a1510" opacity="0.5" letter-spacing="2.5">
+            <textPath href="#ct" startOffset="5%">VOID STUDIOS · ARTE &amp; TECNOLOGÍA · 2026 ·</textPath>
+          </text>
+          <g class="s-ra" opacity="0.15">
+            <circle cx="80" cy="80" r="40" fill="none" stroke="#7a7060" stroke-width="0.5" stroke-dasharray="2 10"/>
+          </g>
+          <g class="s-rb" opacity="0.2">
+            <circle cx="80" cy="80" r="32" fill="none" stroke="#7a7060" stroke-width="0.5" stroke-dasharray="2 14"/>
+          </g>
+          <path d="M24,80 Q50,38 80,32 Q110,38 136,80 Q110,122 80,128 Q50,122 24,80 Z"
+                fill="none" stroke="#1a1510" stroke-width="1" opacity="0.7"/>
+          <polygon points="80,54 97,63 97,97 80,106 63,97 63,63" fill="none" stroke="#7a7060" stroke-width="0.6" opacity="0.35"/>
+          <line class="s-freq" x1="27" y1="73" x2="133" y2="73" stroke="#7a7060" stroke-width="0.5" opacity="0.25"/>
+          <line class="s-freq" x1="24" y1="80" x2="136" y2="80" stroke="#7a7060" stroke-width="0.5" opacity="0.25" style="animation-delay:.9s"/>
+          <line class="s-freq" x1="27" y1="87" x2="133" y2="87" stroke="#7a7060" stroke-width="0.5" opacity="0.25" style="animation-delay:1.8s"/>
+          <circle cx="80" cy="80" r="19" fill="none" stroke="#1a1510" stroke-width="0.8" opacity="0.5"/>
+          <circle class="s-pp" cx="80" cy="80" r="8" fill="#1a1510" opacity="0.8"/>
+          <circle cx="80" cy="80" r="3.5" fill="none" stroke="#f5f0e6" stroke-width="1.2" opacity="0.5"/>
+          <circle cx="83" cy="77" r="1.5" fill="#f5f0e6" opacity="0.3"/>
+          <text x="80" y="148" text-anchor="middle" font-family="'Courier Prime',monospace" font-size="7" fill="#7a7060" letter-spacing="2" opacity="0.45">◎ EL OJO QUE PROCESA ◎</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="telon-final">
+    <div class="tf-flecos">
+      <div class="tf-fleco"></div><div class="tf-fleco"></div><div class="tf-fleco"></div>
+      <div class="tf-fleco"></div><div class="tf-fleco"></div><div class="tf-fleco"></div>
+      <div class="tf-fleco"></div><div class="tf-fleco"></div><div class="tf-fleco"></div>
+      <div class="tf-fleco"></div><div class="tf-fleco"></div><div class="tf-fleco"></div>
+    </div>
+    <div class="fin-texto">Fin de la función.</div>
+    <div class="void-credit">Void Studios · nicoangarita-ops · 2026</div>
+  </div>
+
+</div>
+
+<script>
+var clausulas = [
+  { num:"Cláusula 1", titulo:"Definiciones", cuerpo:'Para efectos del presente acuerdo, se entiende por <em>nosotros</em> una construcción gramatical que las Partes acuerdan dejar de utilizar con carácter inmediato y sin período de transición. Asimismo, el término <em>siempre</em>, empleado en múltiples ocasiones por ambas Partes durante la vigencia de la relación, queda hereby declarado nulo, ambiguo e inaplicable.', voces:[{l:"A",t:"Dijiste que siempre."},{l:"B",t:"Nadie puede garantizar siempre. Eso estaba en letra pequeña."}] },
+  { num:"Cláusula 2", titulo:"Objeto del Acuerdo", cuerpo:"El presente acuerdo tiene por objeto la terminación ordenada de todos los derechos, obligaciones, costumbres, rutinas y gestos adquiridos por las Partes durante el período de vigencia de la relación, incluyendo pero no limitándose a: el lado de la cama, el orden de las canciones, la forma de decir buenas noches.", voces:[{l:"B",t:"No es que no te quiera. Es que los términos ya no me aplican."},{l:"A",t:"¿Desde cuándo el amor tiene términos?"}] },
+  { num:"Cláusula 3", titulo:"Vigencia y Fecha de Terminación", cuerpo:'Las Partes reconocen que la fecha exacta de terminación es materia de disputa. La Parte A sostiene que ocurrió el martes. La Parte B sostiene que ocurrió mucho antes. A efectos legales, se establece como fecha oficial: <em>cuando dejaste de contarme las cosas</em>.', voces:[{l:"A",t:"¿Por qué no me dijiste antes?"},{l:"B",t:"Te lo dije. De formas que no tenían palabras."}] },
+  { num:"Cláusula 4", titulo:"Distribución de Activos", cuerpo:"Las Partes acuerdan la distribución de los siguientes activos comunes: las fotos quedan en el dispositivo que las tomó; las canciones quedan inhabilitadas durante un período no inferior a seis meses; los lugares visitados en común quedan sujetos a un régimen de turnos no explícitos. La cafetera es de la Parte B. El sábado en la mañana era de las dos.", voces:[{l:"B",t:"El sábado en la mañana lo puedo recuperar."},{l:"A",t:"Yo no."}] },
+  { num:"Cláusula 5", titulo:"Propiedad Intelectual", cuerpo:"Cada Parte retiene los derechos sobre los chistes internos, apodos y referencias culturales desarrollados durante la relación, con la salvedad de que su uso fuera del contexto original resultará inevitablemente incompleto, inexplicable a terceros, y doloroso de maneras difíciles de articular.", voces:[{l:"A",t:"¿A quién le vas a explicar lo del pingüino?"},{l:"B",t:"A nadie. Eso era nuestro."},{l:"A",t:"Era."}] },
+  { num:"Cláusula 6", titulo:"Cláusula de No Competencia", cuerpo:"Ninguna de las Partes podrá iniciar una nueva relación sentimental sin que la otra, en algún momento aleatorio e inoportuno, piense en ello. Dicho pensamiento no genera responsabilidad legal pero sí un peso específico, mesurable en la zona del pecho, cuya duración no está definida en el presente documento.", voces:[{l:"B",t:"No es que no quiera que seas feliz."},{l:"A",t:"Lo sé. Eso es lo más difícil."}] },
+  { num:"Cláusula 7", titulo:"Fuerza Mayor", cuerpo:"Las Partes reconocen causas de fuerza mayor: el miedo, principalmente. También el cansancio. También el amor expresado de formas que la otra Parte no supo recibir. Ninguno de estos eventos exime a las Partes de su responsabilidad. Tampoco las condena.", voces:[{l:"A",t:"¿Fue mi culpa?"},{l:"B",t:"Fue de los dos. Eso tampoco ayuda, lo sé."}] },
+  { num:"Cláusula 8", titulo:"Resolución de Conflictos", cuerpo:'Cualquier disputa será resuelta mediante el método que las Partes ya conocen: el silencio, seguido de distancia, seguido de un mensaje enviado a las 11:47pm que ninguna debería enviar y que, sin embargo, alguna enviará. Dicho mensaje no reabre el acuerdo. Solo demuestra que cerrarlo es más difícil de lo que el documento sugiere.', voces:[{l:"B",t:"No me escribas."},{l:"A",t:"Ya sé."},{l:"A",t:"¿Puedo escribirte?"}] },
+  { num:"Cláusula 9", titulo:"Disposiciones Finales", cuerpo:"El presente acuerdo entra en vigencia en el momento en que una de las Partes deja de esperar. No antes. Las Partes reconocen que cuando llega no se siente como un cierre sino como una mañana cualquiera en que una cosa que dolía simplemente ya no duele igual.", voces:[{l:"A",t:"¿Cuándo se te pasó?"},{l:"B",t:"No sé. Un día me di cuenta de que ya."},{l:"A",t:"Ojalá me dé cuenta yo también."},{l:"B",t:"Te va a dar cuenta."}] }
+];
+
+var actual = 0;
+
+document.getElementById('btn-telon').addEventListener('click', function() {
+  document.getElementById('pantalla-telon').style.display = 'none';
+  document.getElementById('pantalla-doc').style.display = 'block';
+  mostrar(0);
+  actual = 1;
+});
+
+document.getElementById('btn-sig').addEventListener('click', function() {
+  if (actual < clausulas.length) {
+    mostrar(actual);
+    actual++;
+  }
+  if (actual >= clausulas.length) {
+    var btn = document.getElementById('btn-sig');
+    btn.disabled = true;
+    btn.textContent = 'acuerdo completo';
+    setTimeout(function() {
+      var bf = document.getElementById('bloque-final');
+      bf.style.display = 'block';
+      bf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function() {
+        var tf = document.getElementById('telon-final');
+        tf.style.display = 'flex';
+        tf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 2000);
+    }, 600);
+  }
+});
+
+function mostrar(idx) {
+  var wrap = document.getElementById('clausulas-wrap');
+  var c = clausulas[idx];
+  var div = document.createElement('div');
+  div.className = 'clausula';
+
+  var vhtml = '';
+  if (c.voces) {
+    vhtml = '<div class="voces">';
+    for (var i = 0; i < c.voces.length; i++) {
+      var v = c.voces[i];
+      vhtml += '<div class="voz' + (v.l==='B'?' voz-b':'') + '"><div class="voz-label">Parte ' + v.l + '</div><div class="voz-texto">' + v.t + '</div></div>';
+    }
+    vhtml += '</div>';
+  }
+
+  div.innerHTML = '<div class="c-num">' + c.num + '</div><div class="c-titulo">' + c.titulo + '</div><div class="c-cuerpo">' + c.cuerpo + '</div>' + vhtml;
+  wrap.appendChild(div);
+
+  setTimeout(function() { div.classList.add('visible'); }, 30);
+  setTimeout(function() { div.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+
+  document.getElementById('progreso').textContent = (idx + 1) + ' de ' + clausulas.length + ' cláusulas';
+}
+
+document.getElementById('btn-firmar').addEventListener('click', function() {
+  var na = document.getElementById('nombre-a').value.trim();
+  var nb = document.getElementById('nombre-b').value.trim();
+  if (!na || !nb) {
+    if (!na) document.getElementById('nombre-a').focus();
+    else document.getElementById('nombre-b').focus();
+    return;
+  }
+  var now = new Date();
+  var fecha = now.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('fecha-a').textContent = fecha;
+  document.getElementById('fecha-b').textContent = fecha;
+  document.getElementById('nombre-a').disabled = true;
+  document.getElementById('nombre-b').disabled = true;
+  document.getElementById('btn-firmar').disabled = true;
+  document.getElementById('btn-firmar').textContent = 'acuerdo firmado';
+  document.getElementById('nota-final').style.display = 'block';
+  setTimeout(function() {
+    var tf = document.getElementById('telon-final');
+    tf.style.display = 'flex';
+    tf.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 1800);
+});
+</script>
+</body>
+</html>
